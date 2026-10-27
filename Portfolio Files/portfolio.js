@@ -24,7 +24,7 @@
     ["LevelPicker", "Creative Scene Tool", "Uses the frame under the playhead to build a ready-to-direct level-selection scene in one click.", "İmlecin durduğu kareyi alır ve tek tıkla yönlendirmeye hazır bir level-selection sahnesi kurar.", "Current frame → ready scene", "Mevcut kare → hazır sahne", "mint"],
     ["Textimator", "After Effects / CEP", "Turns reusable type presets into styled, animated text layers that stay fully editable in AE.", "Hazır tipografi presetlerini stilli ve animasyonlu text layer’lara dönüştürür; sonuç AE içinde düzenlenebilir kalır.", "Preset → editable type animation", "Preset → düzenlenebilir tipografi animasyonu", "violet"],
     ["FX Library", "After Effects / CEP", "Lets me preview an effect on the current frame, place it and keep moving without leaving After Effects.", "Efekti aktif karede önizler, yerine koyar ve After Effects’ten çıkmadan çalışmaya devam etmemi sağlar.", "Preview → place → keep working", "Önizle → yerleştir → devam et", "mint"],
-    ["Arrow CreativeStudio", "Game Creative Tool", "Keeps Arrow levels, themes, scenarios, CTAs and endcards in one place while I shape a campaign concept.", "Arrow level’ı, temayı, senaryoyu, CTA’i ve endcard’ı aynı yerde tutarak kampanya fikrini hızla kurmamı sağlar.", "Level → campaign concept", "Level → kampanya fikri", "mint"],
+    ["Creative Studio", "Desktop Production App", "Brings my game scene makers, video editing and HTML5 playable exports into one workspace, with reusable layouts and batch rendering.", "Oyun sahnesi araçlarımı, video düzenlemeyi ve HTML5 playable çıktısını; hazır düzenler ve toplu render ile tek çalışma alanında birleştirir.", "Scene → edit → video or HTML5", "Sahne → düzenle → video veya HTML5", "mint", "#creative-studio"],
     ["TMC Creative Tool", "Game Creative Tool", "Gives me director controls, reusable assets and save/load for building hidden-object scenes without starting over.", "Hidden-object sahnelerini her seferinde baştan kurmadan yönetmem için director kontrolleri, hazır asset’ler ve save/load sunar.", "Reusable setup → directed scene", "Hazır kurulum → yönetilmiş sahne", "amber"],
     ["WordChain Tool", "Game Creative Tool", "Builds Word Chain scenarios, catches broken setups and prepares repeatable renders from the same structure.", "Word Chain senaryolarını kurar, bozuk akışları yakalar ve aynı yapıdan tekrar tekrar render almaya hazırlar.", "Words → checked scene → render", "Kelimeler → kontrol edilmiş sahne → render", "violet"],
     ["Render Engine", "Production Pipeline", "Reads a JSON scenario, captures the browser frame by frame and produces the same clean video output every time.", "JSON senaryosunu okur, browser’ı kare kare yakalar ve her seferinde aynı temiz video çıktısını üretir.", "JSON → frame capture → MP4", "JSON → kare kare capture → MP4", "amber"]
@@ -70,6 +70,9 @@
       '" data-tr="' + escapeAttribute(item[3]) + '">' + item[2] +
       '</p><div class="system-result"><span data-en="Production result" data-tr="Üretim sonucu">Production result</span><strong data-tool-result data-en="' +
       escapeAttribute(item[4]) + '" data-tr="' + escapeAttribute(item[5]) + '">' + item[4] + "</strong></div>";
+    if (item[7]) {
+      card.insertAdjacentHTML("beforeend", '<a class="system-walkthrough-link" href="' + escapeAttribute(item[7]) + '"><span data-en="Watch the workflow" data-tr="Kullanımını izle">Watch the workflow</span> <span aria-hidden="true">↗</span></a>');
+    }
     systemsGrid.appendChild(card);
   });
 
@@ -102,7 +105,61 @@
       node.textContent = "Launch playable";
     });
     document.querySelector(".pdf-link").href = "Portfolio Files/Documents/Hasip_Aksu_Portfolio_" + next.toUpperCase() + ".pdf";
+    updateStudioLabel();
+    updateStudioTracks();
   }
+
+  var studioVideo = document.getElementById("studio-video");
+  var studioCaption = document.getElementById("studio-video-caption");
+  var studioChapters = document.querySelectorAll("[data-studio-video]");
+  var studioTracks = document.querySelectorAll("[data-studio-track]");
+
+  function updateStudioLabel() {
+    if (!studioVideo) return;
+    var active = document.querySelector(".studio-chapter.is-active strong");
+    if (active) studioVideo.setAttribute("aria-label", "Creative Studio: " + active.textContent);
+    var group = document.querySelector(".studio-chapters");
+    if (group) group.setAttribute("aria-label", group.getAttribute("data-aria-label-" + language));
+  }
+
+  function updateStudioTracks() {
+    studioTracks.forEach(function (captionTrack) {
+      var selected = captionTrack.srclang === language;
+      captionTrack.default = selected;
+      captionTrack.track.mode = selected ? "showing" : "disabled";
+    });
+  }
+
+  studioTracks.forEach(function (captionTrack) {
+    captionTrack.addEventListener("load", updateStudioTracks);
+  });
+  if (studioVideo) studioVideo.addEventListener("loadedmetadata", updateStudioTracks);
+
+  studioChapters.forEach(function (button) {
+    button.addEventListener("click", function () {
+      if (!studioVideo || button.classList.contains("is-active")) return;
+      studioVideo.pause();
+      studioVideo.poster = "Portfolio Files/Creative Studio/" + button.dataset.studioPoster;
+      studioVideo.src = "Portfolio Files/Creative Studio/" + button.dataset.studioVideo;
+      var chapterName = button.dataset.studioVideo.replace(/\.mp4$/, "");
+      studioTracks.forEach(function (captionTrack) {
+        captionTrack.src = "Portfolio Files/Creative Studio/" + chapterName + "." + captionTrack.srclang + ".vtt";
+      });
+      studioVideo.load();
+      studioChapters.forEach(function (chapter) {
+        var selected = chapter === button;
+        chapter.classList.toggle("is-active", selected);
+        chapter.setAttribute("aria-pressed", selected ? "true" : "false");
+      });
+      studioCaption.setAttribute("data-en", button.dataset.captionEn);
+      studioCaption.setAttribute("data-tr", button.dataset.captionTr);
+      studioCaption.textContent = studioCaption.getAttribute("data-" + language);
+      updateStudioLabel();
+      updateStudioTracks();
+    });
+  });
+  updateStudioLabel();
+  updateStudioTracks();
 
   document.querySelectorAll("[data-language]").forEach(function (button) {
     button.addEventListener("click", function () { setLanguage(button.dataset.language); });

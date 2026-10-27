@@ -13,6 +13,7 @@
     <a class="wordmark" href="#top" aria-label="Hasip Aksu portfolio home">HASIP <span>AKSU</span></a>
     <nav aria-label="Primary navigation">
       <a href="#work" data-en="Work" data-tr="İşler">Work</a>
+      <a href="#creative-studio" data-en="Studio" data-tr="Studio">Studio</a>
       <a href="#playables" data-en="Playables" data-tr="Playable">Playables</a>
       <a href="#systems" data-en="Systems" data-tr="Sistemler">Systems</a>
       <a href="#experience" data-en="Experience" data-tr="Deneyim">Experience</a>
@@ -70,6 +71,48 @@
         <video src="Portfolio Files/Video/showreel-60s.mp4" poster="Portfolio Files/Video/showreel-poster.jpg" controls preload="metadata" playsinline></video>
         <span class="reel-index">01 / 60 SEC</span>
       </div>
+    </section>
+
+    <section class="studio-section" id="creative-studio" aria-labelledby="studio-heading">
+      <div class="section-intro section-intro-wide">
+        <p class="eyebrow" data-en="FEATURED PROJECT / CREATIVE STUDIO" data-tr="ÖNE ÇIKAN PROJE / CREATIVE STUDIO">FEATURED PROJECT / CREATIVE STUDIO</p>
+        <h2 id="studio-heading" data-en="The workspace behind my ads." data-tr="Reklamlarımı ürettiğim çalışma alanı.">The workspace behind my ads.</h2>
+        <p data-en="I designed and built Creative Studio with AI assistance to bring my video and playable tools into one desktop app. Watch me choose a game tool, preview a Vita scene, edit video layers and export an interactive HTML5 ad." data-tr="Video ve playable araçlarımı tek masaüstü uygulamasında toplamak için Creative Studio’yu tasarlayıp AI desteğiyle geliştirdim. Kayıtlarda oyun aracını seçiyor, Vita sahnesini önizliyor, video katmanlarını düzenliyor ve interaktif HTML5 reklam çıktısı alıyorum.">I designed and built Creative Studio with AI assistance to bring my video and playable tools into one desktop app. Watch me choose a game tool, preview a Vita scene, edit video layers and export an interactive HTML5 ad.</p>
+      </div>
+      <div class="studio-stage">
+        <figure class="studio-viewer">
+          <div class="studio-viewer-bar"><span class="studio-live-dot" aria-hidden="true"></span><span data-en="REAL APPLICATION WALKTHROUGH" data-tr="GERÇEK UYGULAMA KAYDI">REAL APPLICATION WALKTHROUGH</span><span>CREATIVE STUDIO</span></div>
+          <video id="studio-video" src="Portfolio Files/Creative Studio/overview.mp4" poster="Portfolio Files/Creative Studio/overview.jpg" controls preload="none" playsinline aria-label="Creative Studio: choose a tool and scene" aria-describedby="studio-video-caption">
+            <track kind="captions" label="English" srclang="en" src="Portfolio Files/Creative Studio/overview.en.vtt" data-studio-track="en" default>
+            <track kind="captions" label="Türkçe" srclang="tr" src="Portfolio Files/Creative Studio/overview.tr.vtt" data-studio-track="tr">
+          </video>
+          <figcaption id="studio-video-caption" data-en="Browse the video catalog, choose Jigsaw Block Sort and preview a Vita scene." data-tr="Video kataloğundan Jigsaw Block Sort’u seç ve Vita sahnesini önizle.">Browse the video catalog, choose Jigsaw Block Sort and preview a Vita scene.</figcaption>
+        </figure>
+        <div class="studio-chapters" role="group" aria-label="Choose a Creative Studio walkthrough" data-aria-label-en="Choose a Creative Studio walkthrough" data-aria-label-tr="Bir Creative Studio kullanım kaydı seç">
+          <p class="studio-chapter-label" data-en="CHOOSE A WALKTHROUGH" data-tr="BİR KAYIT SEÇ">CHOOSE A WALKTHROUGH</p>
+          <button class="studio-chapter is-active" type="button" aria-controls="studio-video" aria-pressed="true" data-studio-video="overview.mp4" data-studio-poster="overview.jpg" data-caption-en="Browse the video catalog, choose Jigsaw Block Sort and preview a Vita scene." data-caption-tr="Video kataloğundan Jigsaw Block Sort’u seç ve Vita sahnesini önizle.">
+            <img src="Portfolio Files/Creative Studio/overview.jpg" alt="" loading="lazy">
+            <span class="studio-chapter-copy"><small>01 / <span data-en="OVERVIEW" data-tr="GENEL BAKIŞ">OVERVIEW</span></small><strong data-en="Choose a tool and scene" data-tr="Aracı ve sahneyi seç">Choose a tool and scene</strong><span data-en="Video catalog → Vita scene preview." data-tr="Video kataloğu → Vita sahne önizlemesi.">Video catalog → Vita scene preview.</span></span>
+          </button>
+          <button class="studio-chapter" type="button" aria-controls="studio-video" aria-pressed="false" data-studio-video="edit-workflow.mp4" data-studio-poster="edit-workflow.jpg" data-caption-en="Play an Edit project, switch to 1:1, change PLAY to PLAY NOW and inspect the render settings." data-caption-tr="Edit projesini oynat, 1:1 formatına geç, PLAY yazısını PLAY NOW yap ve render ayarlarını incele.">
+            <img src="Portfolio Files/Creative Studio/edit-workflow.jpg" alt="" loading="lazy">
+            <span class="studio-chapter-copy"><small>02 / <span data-en="VIDEO WORKFLOW" data-tr="VİDEO AKIŞI">VIDEO WORKFLOW</span></small><strong data-en="Edit the CTA and format" data-tr="CTA ve formatı düzenle">Edit the CTA and format</strong><span data-en="Project playback, a text edit and render settings." data-tr="Projeyi oynat, yazıyı değiştir ve render ayarlarını gör.">Project playback, a text edit and render settings.</span></span>
+          </button>
+          <button class="studio-chapter" type="button" aria-controls="studio-video" aria-pressed="false" data-studio-video="playable-workflow.mp4" data-studio-poster="playable-workflow.jpg" data-caption-en="Open the Vita playable maker, try the puzzle with column clicks, then export an HTML5 file." data-caption-tr="Vita playable aracını aç, sütunlara tıklayarak bulmacayı dene ve HTML5 dosyasını dışa aktar.">
+            <img src="Portfolio Files/Creative Studio/playable-workflow.jpg" alt="" loading="lazy">
+            <span class="studio-chapter-copy"><small>03 / <span data-en="PLAYABLE WORKFLOW" data-tr="PLAYABLE AKIŞI">PLAYABLE WORKFLOW</span></small><strong data-en="Play, then export HTML5" data-tr="Oyna ve HTML5 çıktısı al">Play, then export HTML5</strong><span data-en="Vita maker → interactive test → HTML5 export." data-tr="Vita aracı → interaktif deneme → HTML5 çıktı.">Vita maker → interactive test → HTML5 export.</span></span>
+          </button>
+          <p class="studio-play-note" data-en="Select a chapter, then press play. English and Turkish walkthrough captions follow the page language." data-tr="Kaydı seçip oynat düğmesine bas. Türkçe ve İngilizce açıklama altyazıları sayfanın dilini izler.">Select a chapter, then press play. English and Turkish walkthrough captions follow the page language.</p>
+        </div>
+      </div>
+      <div class="studio-how-heading"><h3 data-en="How I use it" data-tr="Nasıl kullanıyorum">How I use it</h3><span data-en="SCENE → EDIT → VIDEO OR PLAYABLE" data-tr="SAHNE → DÜZENLE → VİDEO VEYA PLAYABLE">SCENE → EDIT → VIDEO OR PLAYABLE</span></div>
+      <ol class="studio-steps">
+        <li><span class="studio-step-number">01</span><h4 data-en="Choose a maker" data-tr="Aracı seç">Choose a maker</h4><p data-en="Pick a game tool from Video or Playable, depending on the output I need." data-tr="İhtiyacım olan çıktıya göre Video veya Playable bölümünden oyun aracını seçiyorum.">Pick a game tool from Video or Playable, depending on the output I need.</p></li>
+        <li><span class="studio-step-number">02</span><h4 data-en="Shape the scene" data-tr="Sahneyi kur">Shape the scene</h4><p data-en="Set up the layout, gameplay, theme and timing in the selected maker." data-tr="Seçtiğim araçta yerleşimi, oyun akışını, temayı ve zamanlamayı hazırlıyorum.">Set up the layout, gameplay, theme and timing in the selected maker.</p></li>
+        <li><span class="studio-step-number">03</span><h4 data-en="Edit the ad" data-tr="Reklamı düzenle">Edit the ad</h4><p data-en="For video, open the recording in Edit and arrange text, CTA, endcard and audio. Adjust text and layout for each language and format." data-tr="Video için kaydı Edit’te açıp yazı, CTA, endcard ve sesi düzenliyorum. Metni ve yerleşimi dil ve formata göre ayarlıyorum.">For video, open the recording in Edit and arrange text, CTA, endcard and audio. Adjust text and layout for each language and format.</p></li>
+        <li><span class="studio-step-number">04</span><h4 data-en="Export the variation" data-tr="Çıktıyı al">Export the variation</h4><p data-en="Queue MP4 renders in the required formats, or export an interactive HTML5 ad from the playable maker." data-tr="Gerekli formatlarda MP4 render’larını kuyruğa ekliyorum veya playable aracından interaktif HTML5 reklam çıkarıyorum.">Queue MP4 renders in the required formats, or export an interactive HTML5 ad from the playable maker.</p></li>
+      </ol>
+      <div class="studio-scope"><p data-en="My contribution: product design, creative workflow design and AI-assisted development." data-tr="Katkım: ürün tasarımı, kreatif iş akışı tasarımı ve AI destekli geliştirme.">My contribution: product design, creative workflow design and AI-assisted development.</p><span data-en="REUSABLE SCENES · EDITABLE LAYERS · BATCH EXPORT" data-tr="YENİDEN KULLANILABİLİR SAHNELER · DÜZENLENEBİLİR KATMANLAR · TOPLU ÇIKTI">REUSABLE SCENES · EDITABLE LAYERS · BATCH EXPORT</span></div>
     </section>
 
     <section class="case-studies">
